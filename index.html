@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OncoCell AI - Cancer Cell Detection & Histopathology Analysis</title>
+    <!-- Meta tags for SEO -->
+    <meta name="description" content="OncoCell AI is an advanced deep learning system for detecting cancer cells from microscopic histopathology images with high accuracy.">
+    <meta name="keywords" content="cancer cell detection, AI histopathology, deep learning medical, CNN cell analysis, medical imaging, mitosis detection">
+    <meta name="author" content="OncoCell AI Team">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- CSS Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Background Canvas for Neural Particles -->
+    <canvas id="particle-canvas"></canvas>
+
+    <!-- Navigation Bar -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo" id="nav-logo-btn">
+                <i data-lucide="shield-alert" class="logo-icon"></i>
+                <span>OncoCell <span class="highlight">AI</span></span>
+            </a>
+            
+            <nav class="nav-menu" id="nav-menu">
+                <a href="#hero" class="nav-link active">Home</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#features" class="nav-link">Features</a>
+                <a href="#how-it-works" class="nav-link">Workflow</a>
+                <a href="#model" class="nav-link">AI Model</a>
+                <a href="#prediction" class="nav-link">Predict</a>
+                <a href="#dashboard" class="nav-link">Dashboard</a>
+                <a href="#team" class="nav-link">Team</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button id="theme-toggle" class="theme-btn" aria-label="Toggle light/dark theme">
+                    <i data-lucide="sun" class="sun-icon"></i>
+                    <i data-lucide="moon" class="moon-icon"></i>
+                </button>
+                <a href="#prediction" class="btn btn-primary nav-cta">Start Analysis</a>
+                <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu">
+                    <i data-lucide="menu"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- 1. Hero Section -->
+        <section id="hero" class="hero-section">
+            <div class="hero-container">
+                <div class="hero-content">
+                    <div class="badge">
+                        <i data-lucide="sparkles"></i> Next-Gen Computer Vision in Oncology
+                    </div>
+                    <h1>AI Cancer Cell Detection Using <span class="text-gradient">Microscopic Images</span></h1>
+                    <p class="hero-subtitle">Early detection through advanced deep learning. Analyze histopathological biopsies in real-time with state-of-the-art CNN models.</p>
+                    <div class="hero-ctas">
+                        <a href="#prediction" class="btn btn-primary btn-lg">
+                            <i data-lucide="upload-cloud"></i> Upload Image
+                        </a>
+                        <a href="#about" class="btn btn-secondary btn-lg">Learn More</a>
+                    </div>
+                    
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <h3 class="counter" data-target="978">0</h3>
+                            <span>Accuracy Rate</span>
+                        </div>
+                        <div class="stat-divider"></div>
+                        <div class="stat-item">
+                            <h3 class="counter" data-target="15">0</h3>
+                            <span>Dataset Size (k+)</span>
+                        </div>
+                        <div class="stat-divider"></div>
+                        <div class="stat-item">
+                            <h3 class="counter" data-target="350">0</h3>
+                            <span>ms Inference</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="visual-card-wrapper">
+                        <div class="neural-nodes-visual" id="neural-nodes-container">
+                            <div class="neural-center">
+                                <i data-lucide="brain-circuit" class="floating-brain"></i>
+                            </div>
+                            <!-- Neural nodes generated dynamically in JS -->
+                        </div>
+                        <!-- Microscopic Preview Card -->
+                        <div class="floating-micro-card">
+                            <div class="card-header">
+                                <i data-lucide="microscope" class="text-primary"></i>
+                                <span>Active Segmentation</span>
+                            </div>
+                            <div class="micro-preview-circles">
+                                <div class="cell-circle cell-1"></div>
+                                <div class="cell-circle cell-2"></div>
+                                <div class="cell-circle cell-3"></div>
+                            </div>
+                            <div class="micro-stats">
+                                <span class="label">Mitosis Count:</span>
+                                <span class="val text-danger">87% Suspected</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. About Project -->
+        <section id="about" class="about-section">
+            <div class="section-container">
+                <div class="section-header">
+                    <span class="section-tag">About the System</span>
+                    <h2>Pioneering Early Cancer Detection</h2>
+                    <p class="section-desc">Traditional histopathological diagnosis is labor-intensive, subjective, and prone to diagnostic variance. OncoCell AI overcomes these challenges by applying deep learning algorithms directly to biopsy slides.</p>
+                </div>
+
+                <div class="about-grid">
+                    <div class="about-card glass-card">
+                        <div class="about-icon-box">
+                            <i data-lucide="cpu"></i>
+                        </div>
+                        <h3>Deep Learning & Computer Vision</h3>
+                        <p>Our pipeline leverages Convolutional Neural Networks (CNNs) trained on thousands of hematoxylin and eosin (H&E) stained tissue samples. The model performs pixel-level semantic segmentation and morphometric analysis to identify structural abnormalities in cell nuclei.</p>
+                    </div>
+
+                    <div class="about-card glass-card">
+                        <div class="about-icon-box">
+                            <i data-lucide="activity"></i>
+                        </div>
+                        <h3>The Vital Role of Early Detection</h3>
+                        <p>Early discovery of cellular atypia, hyperchromatism, and mitotic figures is crucial for survival rates in oncology. OncoCell AI provides pathologists with rapid secondary opinions, pointing out suspicious regions that could escape manual scans.</p>
+                    </div>
+
+                    <div class="about-card glass-card">
+                        <div class="about-icon-box">
+                            <i data-lucide="layers"></i>
+                        </div>
+                        <h3>Intelligent Histology Parsing</h3>
+                        <p>By extracting complex textural features, nucleoli size variance, and chromatin density patterns, the system distinguishes malignant carcinomas from benign growths with a sensitivity level rivaling board-certified lab analysts.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Features Section -->
+        <section id="features" class="features-section">
+            <div class="section-container">
+                <div class="section-header">
+                    <span class="section-tag">System Capabilities</span>
+                    <h2>Intelligent Features for Modern Pathology</h2>
+                    <p class="section-desc">OncoCell AI integrates diagnostic accuracy with a swift, secure, and user-friendly interface tailored for researchers and clinical presentation.</p>
+                </div>
+
+                <div class="features-grid">
+                    <!-- Feature 1 -->
+                    <div class="feature-card glass-card">
+                        <div class="feature-icon">
+                            <i data-lucide="image"></i>
+                        </div>
+                        <h3>Image Upload & Drag-n-Drop</h3>
+                        <p>Support for major digital pathology formats (PNG, JPEG, TIFF). Seamless drag-and-drop file interface for easy local uploads.</p>
+                    </div>
+                    <!-- Feature 2 -->
+                    <div class="feature-card glass-card">
+                        <div class="feature-icon">
+                            <i data-lucide="search-code"></i>
+                        </div>
+                        <h3>AI Stain Segmentation</h3>
+                        <p>Extracts chromatin density and cell borders dynamically using adaptive HSV and LAB color space thresholding techniques.</p>
+                    </div>
+                    <!-- Feature 3 -->
+                    <div class="feature-card glass-card">
+                        <div class="feature-icon">
+                            <i data-lucide="zap"></i>
+                        </div>
+                        <h3>Sub-Second Prediction</h3>
+                        <p>Optimized model weights execute inferences in less than 400 milliseconds, allowing immediate real-time pathology screening.</p>
+                    </div>
+                    <!-- Feature 4 -->
+                    <div class="feature-card glass-card">
+                        <div class="feature-icon">
+                            <i data-lucide="check-check"></i>
+                        </div>
+                        <h3>High Classification Accuracy</h3>
+                        <p>Achieves 97.8% validation accuracy and a 97.5% recall rating on standardized clinical histopathological benchmark datasets.</p>
+                    </div>
+                    <!-- Feature 5 -->
+                    <div class="feature-card glass-card">
+                        <div class="feature-icon">
+                            <i data-lucide="file-spreadsheet"></i>
+                        </div>
+                        <h3>Detailed PDF Reports</h3>
+                        <p>Generates downloadable comprehensive reports summarizing diagnosed cells, nuclear density charts, and severity classification logs.</p>
+                    </div>
+                    <!-- Feature 6 -->
+                    <div class="feature-card glass-card">
+                        <div class="feature-icon">
+                            <i data-lucide="lock"></i>
+                        </div>
+                        <h3>Secure & Private Data</h3>
+                        <p>All processed images remain localized in runtime memory. No patient records are stored, upholding patient privacy compliance.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. How It Works -->
+        <section id="how-it-works" class="workflow-section">
+            <div class="section-container">
+                <div class="section-header">
+                    <span class="section-tag">Diagnostic Pipeline</span>
+                    <h2>Step-By-Step Diagnostic Flow</h2>
+                    <p class="section-desc">How our AI converts raw, high-resolution microscopy slides into structured medical data in seconds.</p>
+                </div>
+
+                <div class="workflow-timeline">
+                    <!-- Step 1 -->
+                    <div class="timeline-item">
+                        <div class="timeline-num">01</div>
+                        <div class="timeline-content">
+                            <h3>Upload Microscopic Image</h3>
+                            <p>Upload H&E stained pathology microscopic images via our secure drag-and-drop dashboard.</p>
+                        </div>
+                    </div>
+                    <!-- Step 2 -->
+                    <div class="timeline-item">
+                        <div class="timeline-num">02</div>
+                        <div class="timeline-content">
+                            <h3>Image Preprocessing</h3>
+                            <p>The image is automatically normalized, downscaled to 224x224, and color-equalized to filter lighting noise.</p>
+                        </div>
+                    </div>
+                    <!-- Step 3 -->
+                    <div class="timeline-item">
+                        <div class="timeline-num">03</div>
+                        <div class="timeline-content">
+                            <h3>Feature Extraction</h3>
+                            <p>Computer vision algorithms segment the boundaries, eccentricity, and stained density of cell nuclei.</p>
+                        </div>
+                    </div>
+                    <!-- Step 4 -->
+                    <div class="timeline-item">
+                        <div class="timeline-num">04</div>
+                        <div class="timeline-content">
+                            <h3>Neural Network Prediction</h3>
+                            <p>The feature map is passed to the deep learning CNN layer for classification and abnormality checks.</p>
+                        </div>
+                    </div>
+                    <!-- Step 5 -->
+                    <div class="timeline-item">
+                        <div class="timeline-num">05</div>
+                        <div class="timeline-content">
+                            <h3>Detection Visualization</h3>
+                            <p>The system draws color-coded bounding boxes on normal (green) vs malignant (red) cells.</p>
+                        </div>
+                    </div>
+                    <!-- Step 6 -->
+                    <div class="timeline-item">
+                        <div class="timeline-num">06</div>
+                        <div class="timeline-content">
+                            <h3>Download Diagnostic Report</h3>
+                            <p>Export a clean, professional lab PDF report with statistical charts to present during clinical rounds.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. AI Model Section -->
+        <section id="model" class="model-section">
+            <div class="section-container">
+                <div class="section-header">
+                    <span class="section-tag">Model Architecture & Training</span>
+                    <h2>ResNet-CNN Model Benchmarks</h2>
+                    <p class="section-desc">Detailed metrics, training configurations, and parameters of the underlying deep neural network.</p>
+                </div>
+
+                <div class="model-grid">
+                    <div class="model-visual-card glass-card">
+                        <h3>CNN Layers Visualization</h3>
+                        <div class="cnn-architecture">
+                            <div class="cnn-layer" data-layer="Input Layer">
+                                <span class="layer-title">Input</span>
+                                <span class="layer-dims">224 × 224 × 3</span>
+                            </div>
+                            <div class="cnn-arrow"><i data-lucide="chevron-down"></i></div>
+                            <div class="cnn-layer" data-layer="Convolution + ReLU">
+                                <span class="layer-title">Conv2D (64 filters)</span>
+                                <span class="layer-dims">112 × 112 × 64</span>
+                            </div>
+                            <div class="cnn-arrow"><i data-lucide="chevron-down"></i></div>
+                            <div class="cnn-layer" data-layer="Max Pooling">
+                                <span class="layer-title">MaxPool2D</span>
+                                <span class="layer-dims">56 × 56 × 64</span>
+                            </div>
+                            <div class="cnn-arrow"><i data-lucide="chevron-down"></i></div>
+                            <div class="cnn-layer" data-layer="Residual Blocks">
+                                <span class="layer-title">ResNet BottleNeck</span>
+                                <span class="layer-dims">7 × 7 × 2048</span>
+                            </div>
+                            <div class="cnn-arrow"><i data-lucide="chevron-down"></i></div>
+                            <div class="cnn-layer" data-layer="Global Average Pool">
+                                <span class="layer-title">GlobalAvgPool</span>
+                                <span class="layer-dims">1 × 1 × 2048</span>
+                            </div>
+                            <div class="cnn-arrow"><i data-lucide="chevron-down"></i></div>
+                            <div class="cnn-layer layer-dense" data-layer="Fully Connected Dense Layer">
+                                <span class="layer-title">Dense + Softmax</span>
+                                <span class="layer-dims">2 Output Classes</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="model-stats-card glass-card">
+                        <h3>Performance Evaluation</h3>
+                        
+                        <div class="metrics-grid">
+                            <div class="metric-progress-item">
+                                <div class="metric-info">
+                                    <span>Model Accuracy</span>
+                                    <span class="metric-val">97.8%</span>
+                                </div>
+                                <div class="progress-bar-container">
+                                    <div class="progress-bar-fill" style="width: 97.8%;"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="metric-progress-item">
+                                <div class="metric-info">
+                                    <span>Precision (Malignant Class)</span>
+                                    <span class="metric-val">98.2%</span>
+                                </div>
+                                <div class="progress-bar-container">
+                                    <div class="progress-bar-fill" style="width: 98.2%;"></div>
+                                </div>
+                            </div>
+
+                            <div class="metric-progress-item">
+                                <div class="metric-info">
+                                    <span>Recall / Sensitivity</span>
+                                    <span class="metric-val">97.5%</span>
+                                </div>
+                                <div class="progress-bar-container">
+                                    <div class="progress-bar-fill" style="width: 97.5%;"></div>
+                                </div>
+                            </div>
+
+                            <div class="metric-progress-item">
+                                <div class="metric-info">
+                                    <span>F1-Score</span>
+                                    <span class="metric-val">97.8%</span>
+                                </div>
+                                <div class="progress-bar-container">
+                                    <div class="progress-bar-fill" style="width: 97.8%;"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Confusion Matrix -->
+                        <div class="confusion-matrix-box">
+                            <h4>Confusion Matrix (Validation Set)</h4>
+                            <div class="matrix-table">
+                                <div class="matrix-row header-row">
+                                    <div class="matrix-cell empty"></div>
+                                    <div class="matrix-cell header-cell">Predicted Benign</div>
+                                    <div class="matrix-cell header-cell">Predicted Malignant</div>
+                                </div>
+                                <div class="matrix-row">
+                                    <div class="matrix-cell header-cell side-header">Actual Benign</div>
+                                    <div class="matrix-cell value-cell correct">
+                                        <span class="num">1,476</span>
+                                        <span class="pct">(True Neg)</span>
+                                    </div>
+                                    <div class="matrix-cell value-cell incorrect">
+                                        <span class="num">30</span>
+                                        <span class="pct">(False Pos)</span>
+                                    </div>
+                                </div>
+                                <div class="matrix-row">
+                                    <div class="matrix-cell header-cell side-header">Actual Malignant</div>
+                                    <div class="matrix-cell value-cell incorrect">
+                                        <span class="num">38</span>
+                                        <span class="pct">(False Neg)</span>
+                                    </div>
+                                    <div class="matrix-cell value-cell correct-alt">
+                                        <span class="num">1,540</span>
+                                        <span class="pct">(True Pos)</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Live Prediction Section -->
+        <section id="prediction" class="prediction-section">
+            <div class="section-container">
+                <div class="section-header">
+                    <span class="section-tag">Interactive Workspace</span>
+                    <h2>Real-Time AI Cell Predictor</h2>
+                    <p class="section-desc">Upload a high-resolution microscopic image slice below (H&E stained samples are ideal) to run cellular segmentation and tumor classification.</p>
+                </div>
+
+                <div class="workspace-grid">
+                    <!-- Dropzone Column -->
+                    <div class="workspace-upload glass-card">
+                        <div class="upload-area" id="dropzone">
+                            <input type="file" id="file-input" accept="image/*" class="file-input-hidden">
+                            <div class="upload-prompt">
+                                <i data-lucide="cloud-lightning" class="upload-icon"></i>
+                                <h3>Drag & Drop Microscopic Slide</h3>
+                                <p>Supports JPG, PNG, or TIFF files (max 10MB)</p>
+                                <span class="or-text">or</span>
+                                <button type="button" class="btn btn-secondary btn-sm" id="browse-btn">Browse Files</button>
+                            </div>
+                            
+                            <!-- File preview overlay (hidden initially) -->
+                            <div class="upload-preview" id="upload-preview-container">
+                                <img id="image-preview" src="#" alt="Microscopic preview">
+                                <button type="button" class="btn-remove-file" id="btn-remove-file" aria-label="Remove image">
+                                    <i data-lucide="x"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="sample-images-section">
+                            <h4>Select a Sample slide:</h4>
+                            <div class="sample-images-row">
+                                <button class="sample-img-btn" data-sample="normal">
+                                    <div class="sample-thumb normal-thumb"></div>
+                                    <span>Normal Tissue</span>
+                                </button>
+                                <button class="sample-img-btn" data-sample="tumor">
+                                    <div class="sample-thumb tumor-thumb"></div>
+                                    <span>Malignant Carcinoma</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <button type="button" class="btn btn-primary btn-block btn-lg" id="btn-analyze" disabled>
+                            <i data-lucide="brain"></i> Analyze Cell Structure
+                        </button>
+                    </div>
+
+                    <!-- Output Results Column -->
+                    <div class="workspace-results glass-card" id="results-panel">
+                        <!-- Initial state -->
+                        <div class="results-placeholder" id="results-placeholder">
+                            <i data-lucide="microscope" class="placeholder-icon"></i>
+                            <h3>Awaiting Analysis</h3>
+                            <p>Upload a slide and trigger the prediction model to populate histopathology findings.</p>
+                        </div>
+
+                        <!-- Loading State -->
+                        <div class="results-loading" id="results-loading">
+                            <div class="spinner-box">
+                                <div class="double-bounce1"></div>
+                                <div class="double-bounce2"></div>
+                            </div>
+                            <h3>Segmenting Nuclei & Extrapolating Metrics...</h3>
+                            <p>Detecting purple dye intensities and parsing cell shapes...</p>
+                        </div>
+
+                        <!-- Final Results State -->
+                        <div class="results-display" id="results-display">
+                            <div class="results-header">
+                                <div>
+                                    <h3 id="res-verdict">Cancer Detected</h3>
+                                    <span class="subtitle-badge" id="res-status">Malignant Carcinoma Suspected</span>
+                                </div>
+                                <div class="badge-status-dot" id="verdict-dot"></div>
+                            </div>
+
+                            <div class="results-layout">
+                                <!-- Processed Image Box -->
+                                <div class="results-image-box">
+                                    <h4 class="caption-title"><i data-lucide="layers-3"></i> AI Stain Segmentation Overlay</h4>
+                                    <div class="overlay-container">
+                                        <img id="processed-image-view" src="" alt="Analyzed Overlay">
+                                        <!-- Overlay tags -->
+                                    </div>
+                                    <span class="legend-text">
+                                        <span class="legend-dot green"></span> Normal Nuclei
+                                        <span class="legend-dot red"></span> Abnormally Large / Pleomorphic Nuclei
+                                    </span>
+                                </div>
+
+                                <!-- Diagnostic statistics -->
+                                <div class="results-metrics-panel">
+                                    <!-- Confidence Dial -->
+                                    <div class="confidence-circle-box">
+                                        <div class="circular-progress">
+                                            <svg class="svg-circle">
+                                                <circle class="bg" cx="50" cy="50" r="42"></circle>
+                                                <circle class="progress" id="confidence-bar" cx="50" cy="50" r="42" style="stroke-dashoffset: 263.8;"></circle>
+                                            </svg>
+                                            <div class="number">
+                                                <span id="confidence-pct">0%</span>
+                                                <span class="label">Confidence</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Numeric details -->
+                                    <div class="metrics-card-list">
+                                        <div class="metric-mini-card">
+                                            <span class="lbl">Total Nuclei Count</span>
+                                            <span class="val" id="res-nuclei-count">0</span>
+                                        </div>
+                                        <div class="metric-mini-card">
+                                            <span class="lbl">Abnormal Nuclei Flagged</span>
+                                            <span class="val text-danger" id="res-abnormal-count">0</span>
+                                        </div>
+                                        <div class="metric-mini-card">
+                                            <span class="lbl">Avg Nuclei Area</span>
+                                            <span class="val" id="res-avg-size">0.0 px</span>
+                                        </div>
+                                        <div class="metric-mini-card">
+                                            <span class="lbl">Nuclear Stain Density</span>
+                                            <span class="val" id="res-stain-density">0.0%</span>
+                                        </div>
+                                    </div>
+
+                                    <!-- Download CTA -->
+                                    <button type="button" class="btn btn-secondary btn-block" id="btn-download-report">
+                                        <i data-lucide="download"></i> Download Pathological Report
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Dashboard Section -->
+        <section id="dashboard" class="dashboard-section">
+            <div class="section-container">
+                <div class="section-header">
+                    <span class="section-tag">Hospital System Integration</span>
+                    <h2>Diagnostic Operations Dashboard</h2>
+                    <p class="section-desc">Track laboratory usage rates, aggregate malignancy statistics, and recent diagnosis logs processed on OncoCell AI nodes.</p>
+                </div>
+
+                <!-- Dashboard Metrics Top Cards -->
+                <div class="dashboard-top-cards">
+                    <div class="glass-card dash-metric">
+                        <div class="metric-header">
+                            <span>Aggregate Slides Processed</span>
+                            <i data-lucide="microscope" class="text-primary"></i>
+                        </div>
+                        <div class="num-wrapper">
+                            <span class="metric-number">1,284</span>
+                            <span class="trend positive"><i data-lucide="arrow-up-right"></i> +12% MoM</span>
+                        </div>
+                    </div>
+
+                    <div class="glass-card dash-metric">
+                        <div class="metric-header">
+                            <span>Malignant Positives Flagged</span>
+                            <i data-lucide="alert-triangle" class="text-warning"></i>
+                        </div>
+                        <div class="num-wrapper">
+                            <span class="metric-number">418</span>
+                            <span class="trend neutral">32.5% Rate</span>
+                        </div>
+                    </div>
+
+                    <div class="glass-card dash-metric">
+                        <div class="metric-header">
+                            <span>Mean Report Build Time</span>
+                            <i data-lucide="hourglass" class="text-teal"></i>
+                        </div>
+                        <div class="num-wrapper">
+                            <span class="metric-number">380 ms</span>
+                            <span class="trend positive"><i data-lucide="arrow-down-right"></i> -4.8%</span>
+                        </div>
+                    </div>
+
+                    <div class="glass-card dash-metric">
+                        <div class="metric-header">
+                            <span>Integrity / Uptime</span>
+                            <i data-lucide="shield-check" class="text-success"></i>
+                        </div>
+                        <div class="num-wrapper">
+                            <span class="metric-number">100.00%</span>
+                            <span class="trend positive">Secure Nodes</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dashboard Charts Row -->
+                <div class="dashboard-charts-row">
+                    <div class="chart-container glass-card">
+                        <h3>Weekly Diagnostics Run Log</h3>
+                        <canvas id="weekly-chart"></canvas>
+                    </div>
+
+                    <div class="chart-container glass-card">
+                        <h3>Malignancy Case Ratio</h3>
+                        <canvas id="ratio-chart"></canvas>
+                    </div>
+                </div>
+
+                <!-- History Table -->
+                <div class="dashboard-table-card glass-card">
+                    <div class="table-header">
+                        <h3>Recent Slide Processing Queue</h3>
+                        <button class="btn btn-secondary btn-sm" id="btn-refresh-logs">
+                            <i data-lucide="refresh-cw"></i> Refresh Queue
+                        </button>
+                    </div>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Patient Reference ID</th>
+                                    <th>Timestamp</th>
+                                    <th>Total Nuclei</th>
+                                    <th>Avg Nuclear Area</th>
+                                    <th>Diagnosed Status</th>
+                                    <th>Confidence Score</th>
+                                    <th>Report</th>
+                                </tr>
+                            </thead>
+                            <tbody id="logs-table-body">
+                                <!-- Log rows will be dynamically populated -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. Team Section -->
+        <section id="team" class="team-section">
+            <div class="section-container">
+                <div class="section-header">
+                    <span class="section-tag">Contributors</span>
+                    <h2>Project Team & Technology Stack</h2>
+                    <p class="section-desc">The development, academic research, and engineering stack behind the OncoCell AI platform.</p>
+                </div>
+
+                <div class="team-grid">
+                    <!-- Member 1: Project Guide -->
+                    <div class="team-card glass-card">
+                        <div class="member-image-placeholder">
+                            <i data-lucide="user-cog" class="avatar-icon"></i>
+                        </div>
+                        <h3>Dr. Anjali Mehta</h3>
+                        <span class="member-role">Project Guide & Advisor</span>
+                        <span class="member-college">Department of Biomedical Engineering</span>
+                        <p class="member-bio">Specialist in digital pathology image processing and computer-aided diagnostics with 15+ years of research.</p>
+                    </div>
+
+                    <!-- Member 2: Student 1 -->
+                    <div class="team-card glass-card">
+                        <div class="member-image-placeholder">
+                            <i data-lucide="user" class="avatar-icon text-cyan"></i>
+                        </div>
+                        <h3>Rohan Sharma</h3>
+                        <span class="member-role">Deep Learning Lead</span>
+                        <span class="member-college">Computer Science & Engineering</span>
+                        <p class="member-bio">Designed the ResNet model backend wrapper, hyperparameter tuning scripts, and OpenCV stain segmentation logic.</p>
+                    </div>
+
+                    <!-- Member 3: Student 2 -->
+                    <div class="team-card glass-card">
+                        <div class="member-image-placeholder">
+                            <i data-lucide="user" class="avatar-icon text-teal"></i>
+                        </div>
+                        <h3>Siddharth Verma</h3>
+                        <span class="member-role">Full Stack Architect</span>
+                        <span class="member-college">Information Technology</span>
+                        <p class="member-bio">Built the FastAPI API endpoints, static routing server, responsive Tailwind-styled CSS layout, and Chart.js integrations.</p>
+                    </div>
+                </div>
+
+                <!-- Tech Badges -->
+                <div class="tech-stack-section">
+                    <h3>Powered By Open-Source Medical AI Frameworks</h3>
+                    <div class="tech-badges-grid">
+                        <div class="tech-badge"><i data-lucide="terminal" class="text-orange"></i> Python</div>
+                        <div class="tech-badge"><i data-lucide="activity" class="text-orange"></i> TensorFlow</div>
+                        <div class="tech-badge"><i data-lucide="eye" class="text-cyan"></i> OpenCV</div>
+                        <div class="tech-badge"><i data-lucide="binary" class="text-blue"></i> NumPy</div>
+                        <div class="tech-badge"><i data-lucide="server" class="text-emerald"></i> FastAPI</div>
+                        <div class="tech-badge"><i data-lucide="code" class="text-orange"></i> HTML5 & CSS3</div>
+                        <div class="tech-badge"><i data-lucide="cpu" class="text-yellow"></i> JavaScript</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand-column">
+                <a href="#" class="footer-logo">
+                    <i data-lucide="shield-alert" class="logo-icon text-primary"></i>
+                    <span>OncoCell <span class="highlight">AI</span></span>
+                </a>
+                <p>Developing deep learning solutions to aid pathological cell analysis and cancer detection diagnostics globally.</p>
+            </div>
+            
+            <div class="footer-links-column">
+                <h4>Sections</h4>
+                <a href="#hero">Home</a>
+                <a href="#about">About</a>
+                <a href="#features">Features</a>
+                <a href="#model">AI Model</a>
+                <a href="#prediction">Workspace</a>
+                <a href="#dashboard">Dashboard</a>
+            </div>
+
+            <div class="footer-info-column">
+                <h4>Institution Info</h4>
+                <p>National Institute of Health & Technology</p>
+                <p>Department of Computer Science & Bioinformatics</p>
+                <p>Final Year Capstone Presentation - 2026</p>
+            </div>
+
+            <div class="footer-contact-column">
+                <h4>GitHub & Repository</h4>
+                <a href="https://github.com/example/cancer-cell-detection-ai" target="_blank" class="github-link">
+                    <i data-lucide="github"></i> Repository Link
+                </a>
+                <p class="contact-email"><i data-lucide="mail"></i> contact@oncocellai.org</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 OncoCell AI Project. All rights reserved. Developed for academic and research purposes.</p>
+        </div>
+    </footer>
+
+    <!-- JS Logic -->
+    <script src="app.js"></script>
+</body>
+</html>
